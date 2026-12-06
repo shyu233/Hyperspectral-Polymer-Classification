@@ -1,0 +1,4 @@
+Subset,Images,Accuracy,MacroPrecision,MacroRecall,MacroF1,WeightedF1,MeanClassAccuracy,Loss
+train,140,1,1,1,1,1,1,0.000419884628634899
+val,30,1,1,1,1,1,1,0.000374281922054533
+test,30,1,1,1,1,1,1,0.00187788841824417

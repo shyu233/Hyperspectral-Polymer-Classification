@@ -1,0 +1,5 @@
+Q1  Highest precision: HDPE; highest recall: HDPE (ties: precision HDPE,PET,PP,PS | recall HDPE,PET,PP,PS)
+Q2  No confusions on the test set (every off-diagonal entry is 0).
+Q3  Overall accuracy 1.000 while the lowest class recall is 1.000 (HDPE)
+Q4  Macro F1 1.000 vs accuracy 1.000 vs weighted F1 1.000 (classes in test: [5 10 5 10])
+Q5  Undefined precision flags: [false false false false] ; undefined recall flags: [false false false false]

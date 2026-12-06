@@ -1,0 +1,3 @@
+Source: Held-out TEST image C:\Users\DELL\Downloads\Dataset\HDPE\scan0002_frag11.bil (true class from folder: HDPE)
+Predicted: HDPE
+Status: ok

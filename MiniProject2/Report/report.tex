@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx,booktabs,amsmath,hyperref,caption,float,xcolor}
+\graphicspath{{../Results/Plots/}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+% tables written by export_report_tables.m (placeholders if not generated yet)
+\IfFileExists{generated_tables.tex}{\input{generated_tables.tex}}{%
+  \newcommand{\experimentsTable}{\todo{run export\_report\_tables}}%
+  \newcommand{\classwiseTable}{\todo{run export\_report\_tables}}%
+  \newcommand{\confusionTable}{\todo{run export\_report\_tables}}}
+\title{Mini-Project 2: CNN-Based Classification of Hyperspectral Polymer Images\\ \large ME3101 -- Autumn 2026}
+\author{Shreyas Das (2401ME57)}
+\date{\today}
+\begin{document}
+\maketitle
+
+\section{Dataset and preprocessing}
+\subsection{Data}
+\todo{Describe: Resonon Pika IR, 168 bands 900--1700\,nm, 200 images (50 per class), image sizes 26--68 rows $\times$ 27--73 columns, file naming scan/fragment, class from folder. Insert \texttt{image\_size\_distribution.png}, \texttt{representative\_images.png}, \texttt{pixel\_spectral\_signatures.png}. Comment on the spectral differences you see (e.g. PS band near the end of the range).}
+\begin{figure}[H]\centering\includegraphics[width=.8\linewidth]{pixel_spectral_signatures.png}\caption{Mean pixel spectra per class.}\end{figure}
+
+\subsection{Split}
+\todo{70/15/15 stratified split, seed 42, grouped by (class, scan) $\Rightarrow$ 140/30/30 images; explain why grouping prevents leakage and why 15\% = 30 images is a small evaluation set.}
+
+\subsection{PCA band selection}
+\todo{Explain: pooled training spectra only (500 px/image), PCA, 95\% variance, variance-weighted squared loadings, top-10 original bands, same indices reused everywhere. Report the selected indices and wavelengths from \texttt{preprocessing\_settings.mat}. Discuss that the ranking selects neighbouring, highly correlated bands.}
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{pca_explained_variance.png}\caption{PCA explained variance and band importance.}\end{figure}
+
+\subsection{Normalisation and padding}
+\todo{Per-band z-score from training pixels; target size $H_T\times W_T$ = 72$\times$80 (largest image 68$\times$73 rounded up to a multiple of 8); balanced constant padding with value 0 after normalisation (= training mean); no crop/resize/interpolation; inference rejects larger images. Explain the interaction between padding value and normalisation.}
+
+\section{CNN design and training}
+\todo{Layer table (input, 3 conv blocks, GAP, dropout, FC, softmax), justification of each choice, optimiser, learning rate, batch size, epochs, regularisation. Insert \texttt{training\_curves\_final\_model.png}.}
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{training_curves_final_model.png}\caption{Training and validation curves of the final model.}\end{figure}
+
+\section{Controlled experiments}
+\todo{State what was varied (width, depth, learning rate, dropout, L2, augmentation, global-pool vs flatten head), that the split was fixed and only one factor changed, and that each setting was repeated with several seeds. If you ran \texttt{run\_04b\_hyperparameter\_search} (grid/random/Bayesian), report its best trial and compare with the one-factor results.}
+\begin{table}[H]\centering\small\experimentsTable\caption{Validation results (mean $\pm$ std over repeats).}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.95\linewidth]{experiment_comparison_validation.png}\caption{Experiment comparison.}\end{figure}
+\todo{Discuss underfitting (low train and validation accuracy), overfitting (train $\gg$ validation, validation loss rising), optimisation difficulties (too large/small learning rate), with evidence from the curves \texttt{experiment\_curves\_*.png}.}
+
+\section{Final evaluation on held-out test images}
+\begin{table}[H]\centering\confusionTable\caption{Test confusion matrix (rows: true, columns: predicted).}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.6\linewidth]{confusion_matrix_test.png}\caption{Confusion matrix.}\end{figure}
+\begin{table}[H]\centering\classwiseTable\caption{Class-wise and averaged test metrics. Undefined denominators are set to 0.}\end{table}
+\begin{figure}[H]\centering\includegraphics[width=.7\linewidth]{classwise_metrics_test.png}\caption{Class-wise metrics.}\end{figure}
+\todo{Examine representative errors (\texttt{misclassified\_examples.png}) or state honestly that none occurred.}
+
+\subsection{Required evaluation questions}
+\begin{enumerate}
+\item \todo{Highest precision / highest recall class (use \texttt{evaluation\_summary.txt}).}
+\item \todo{Most confused classes and possible spectral/visual reasons.}
+\item \todo{Can accuracy be high while one recall is poor? Explain using a confusion-matrix example.}
+\item \todo{When is macro F1 more informative than accuracy?}
+\item \todo{Sorting line: which metric to prioritise, with costs of false positives (contaminated stream) vs false negatives (lost recoverable material).}
+\end{enumerate}
+
+\section{Unseen-image demonstration}
+\todo{Source of the unseen image (see \texttt{unseen\_image\_source.txt}), predicted class and scores; insert \texttt{unseen\_image\_prediction.png}.}
+
+\section{Limitations}
+\todo{Small data (200 images, 30 test), fragments from only 10 scans per class, possible near-perfect results $\Rightarrow$ wide uncertainty; redundancy of the PCA-selected bands; padding cannot handle larger images; same lab imaging conditions only.}
+\end{document}
